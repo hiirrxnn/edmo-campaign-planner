@@ -60,14 +60,14 @@ flowchart TD
   plans --> db[("Postgres")]
   plans --> generator["TextGenerator<br/>src/generation"]
   generator --> template["Templates<br/>offline, the default"]
-  generator --> llm["Claude<br/>when a key is set"]
+  generator --> llm["Gemini or Claude<br/>when a key is set"]
 ```
 
 | Folder | What is in it |
 |---|---|
 | `src/domain` | The rules, as plain functions with no database or network. The server and the browser both use them |
 | `src/server` | Sessions, plan operations, audit log, database |
-| `src/generation` | One interface for writing text, with a template writer and an LLM writer |
+| `src/generation` | One interface for writing text, with a template writer and an LLM writer. The LLM can be Gemini or Claude |
 | `src/chat` | Turns a message into a reply and, if something would change, a proposal |
 | `src/app` | Pages and API routes, kept thin |
 | `src/components`, `src/client` | The interface |
@@ -174,22 +174,24 @@ Two of the checks have a legal background. US rules on [misrepresentation by col
 npm test
 ```
 
-There are 260 tests, and they take about ten seconds. Gates, roles and the audit log are tested through the real API routes, with a fresh in-memory Postgres for each file. The wording rules are tested phrase by phrase, which accounts for 141 of the tests. The template writer is checked for every combination of program, event, audience and variant.
+There are 271 tests, and they take about ten seconds. Gates, roles and the audit log are tested through the real API routes, with a fresh in-memory Postgres for each file. The wording rules are tested phrase by phrase, which accounts for 141 of the tests. The template writer is checked for every combination of program, event, audience and variant.
 
 The wording rules were also tried on 100 sentences written after them. They caught 30 of 40 promises and wrongly blocked 1 of 60 honest sentences. The clearest misses were then fixed, and the tests list four kinds of wording that still get through.
 
-To test the tests, rules were broken on purpose, one at a time: nine across the app, and the wording rules in 49 ways. The suite failed every time. The LLM writer is tested with a stand-in client, not with a live key.
+To test the tests, rules were broken on purpose, one at a time: nine across the app, and the wording rules in 49 ways. The suite failed every time. The LLM writer is tested with stand-ins for Gemini and Claude, not with a live key.
 
 GitHub Actions runs them on every push to `main` and every pull request, along with `npm run lint`, `npm run typecheck` and `npm run build`.
 
 ## Settings
 
-All of these are optional on your machine. [`.env.example`](.env.example) describes them.
+All of these are optional on your machine. [`.env.example`](.env.example) describes them. With neither API key, the templates write the drafts.
 
 | Variable | Effect |
 |---|---|
-| `ANTHROPIC_API_KEY` | Claude writes the drafts. Without it, the templates do |
-| `ANTHROPIC_MODEL` | The model to use. The default is `claude-opus-5-6` |
+| `GEMINI_API_KEY` | Gemini writes the drafts. A [free key](https://aistudio.google.com/api-keys) is enough |
+| `GEMINI_MODEL` | The Gemini model to use. The default is `gemini-3.5-flash-lite` |
+| `ANTHROPIC_API_KEY` | Claude writes the drafts, if there is no Gemini key |
+| `ANTHROPIC_MODEL` | The Claude model to use. The default is `claude-opus-5-6` |
 | `DATABASE_URL` | Uses this Postgres instead of the embedded one. Required in production |
 | `SESSION_SECRET` | Signs the session cookie. Required in production |
 

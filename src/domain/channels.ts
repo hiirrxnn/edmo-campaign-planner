@@ -1,8 +1,13 @@
 import type { AudienceId } from "./university";
 
 /**
- * The channel catalogue. Adding a channel means adding one entry here:
- * recommendations, copy generation, checks and the editor all read from it.
+ * The channel catalogue: names, costs and length limits. The checks and the editor
+ * read everything they need from here.
+ *
+ * A new channel also needs an audience and a reason (`recommend.ts`), copy
+ * (`template.ts`), an icon and a preview. TypeScript points to each of those. It can't
+ * point to the words people use for the channel in the chat (`chat/facts.ts`), or to
+ * the note about estimates in `campaigns-step.tsx`.
  */
 
 export const CHANNEL_IDS = ["google_search", "linkedin", "meta", "retargeting", "email", "organic"] as const;

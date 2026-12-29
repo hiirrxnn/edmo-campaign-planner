@@ -142,7 +142,7 @@ The database backs up the code in two places. A draft can't be marked approved w
 - **An approval names the version it is for.** If a colleague changes a draft while you read it, your approval is refused and you see the new text. Any edit takes an existing approval away.
 - **One way to change a plan.** `changePlan()` locks the plan, checks it, makes the change and writes the log entry in one transaction. Two people launching at the same moment launch once.
 - **A draft may break the rules, but it can't be approved.** Blocking the save would lose people's work.
-- **Promises are matched as phrases, not keywords.** "Attending does not guarantee admission" is a sentence the university wants, so a search for "guarantee" would be wrong. A pattern can still miss a clever paraphrase, which is one reason a person approves every draft.
+- **Promises are matched as phrases, not keywords.** "Attending does not guarantee admission" is a sentence the university wants, so a search for "guarantee" would be wrong. Each rule in `src/domain/promise-rules.ts` describes one way of making a promise, and names what excuses it. Rules can't understand a sentence, so an unusual wording can still get through. That is one reason a person approves every draft.
 - **The chat has no power of its own.** It understands patterns, so it works offline and can be tested, but it understands less than an LLM would. It only proposes. The button on the card calls the same API as the screens, and typing "yes" is not enough.
 - **LLM text is not trusted.** It has to match the content schema and pass the same checks as a person's edit. It gets one chance to fix what the checks found, and then the template takes over.
 - **Postgres everywhere.** Locally it is [PGlite](https://pglite.dev), which is Postgres compiled to WebAssembly and runs inside the app. Setup stays short, and tests run the same SQL as production.
@@ -172,9 +172,11 @@ Two of the checks have a legal background. US rules on [misrepresentation by col
 npm test
 ```
 
-There are 179 tests, and they take about ten seconds. Gates, roles and the audit log are tested through the real API routes, with a fresh in-memory Postgres for each file. The wording rules are tested phrase by phrase, which accounts for 60 of the tests. The template writer is checked for every combination of program, event, audience and variant.
+There are 260 tests, and they take about ten seconds. Gates, roles and the audit log are tested through the real API routes, with a fresh in-memory Postgres for each file. The wording rules are tested phrase by phrase, which accounts for 141 of the tests. The template writer is checked for every combination of program, event, audience and variant.
 
-To test the tests, nine rules were broken on purpose, one at a time. The suite failed every time. The LLM writer is tested with a stand-in client, not with a live key.
+The wording rules were also tried on 100 sentences written after them. They caught 30 of 40 promises and wrongly blocked 1 of 60 honest sentences. The clearest misses were then fixed, and the tests list four kinds of wording that still get through.
+
+To test the tests, rules were broken on purpose, one at a time: nine across the app, and the wording rules in 49 ways. The suite failed every time. The LLM writer is tested with a stand-in client, not with a live key.
 
 GitHub Actions runs them on every push to `main` and every pull request, along with `npm run lint`, `npm run typecheck` and `npm run build`.
 

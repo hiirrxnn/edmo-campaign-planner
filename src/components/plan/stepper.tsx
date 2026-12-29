@@ -34,7 +34,7 @@ function describe(step: Step, plan: PlanView): { done: boolean; note: string } {
 export function Stepper({ plan, shown }: { plan: PlanView; shown: Step }) {
   return (
     <nav aria-label="Steps" className="mt-6 mb-7">
-      <ol className="grid grid-cols-3 gap-2 sm:gap-3">
+      <ol className="grid grid-cols-3 gap-2 @md:gap-3">
         {STEPS.map((step, i) => {
           const { done, note } = describe(step, plan);
           const active = step === shown;
@@ -58,7 +58,7 @@ export function Stepper({ plan, shown }: { plan: PlanView; shown: Step }) {
               </span>
             </>
           );
-          const look = `flex h-full items-center gap-3 border-t-3 pt-3 max-sm:flex-col max-sm:items-start max-sm:gap-1.5 ${active ? "border-plum" : "border-line"}`;
+          const look = `flex h-full items-center gap-3 border-t-3 pt-3 @max-md:flex-col @max-md:items-start @max-md:gap-1.5 ${active ? "border-plum" : "border-line"}`;
           return (
             <li key={step}>
               {open ? (

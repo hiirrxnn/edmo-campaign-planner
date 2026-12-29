@@ -1,0 +1,60 @@
+{
+  "name": "edmo-campaign-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EDMO 360 Campaign Planner: turns an event brief into approved, ready-to-launch campaigns.",
+  "engines": {
+    "node": "24.x"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=22.18",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint --max-warnings 0",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@electric-sql/pglite": "0.6.4",
+    "@fontsource-variable/figtree": "6.0.0",
+    "@fontsource-variable/sora": "6.0.1",
+    "drizzle-orm": "0.45.4",
+    "lucide-react": "1.96.0",
+    "next": "16.5.3",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "swr": "2.5.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "16.5.3",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "drizzle-kit": "0.31.11",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "fsevents": false
+  }
+}

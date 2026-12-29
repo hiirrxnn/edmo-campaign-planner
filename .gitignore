@@ -1,0 +1,22 @@
+# dependencies
+/node_modules
+
+# builds
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# local database (PGlite)
+/.data/
+
+# environment: never commit keys
+.env*
+!.env.example
+
+# tooling
+/coverage
+.vercel
+.DS_Store
+npm-debug.log*

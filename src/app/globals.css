@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-figtree), sans-serif;
+}
+
+/* Plum, lilac and the green approve button come from EDMO's own product. */
+@theme {
+  --color-canvas: #f7f5fa;
+  --color-surface: #ffffff;
+  --color-ink: #1b1522;
+  --color-muted: #635a6f;
+  --color-line: #e5ddeb;
+  --color-field: #8d8298;
+
+  --color-plum: #5b2b74;
+  --color-plum-dark: #45205a;
+  --color-lilac: #f2e8f9;
+  --color-lilac-deep: #e3d3ef;
+
+  --color-approve: #2f7a45;
+  --color-approve-dark: #245f36;
+  --color-approve-soft: #e5f3e8;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fcecea;
+  --color-warn: #7a4f00;
+  --color-warn-soft: #fff3d9;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  select {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23635a6f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

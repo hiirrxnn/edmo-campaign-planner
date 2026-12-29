@@ -9,7 +9,7 @@ A marketing user describes an event. The planner recommends campaigns, writes th
 You need Node.js 22.18 or newer. There is no database to install and no key to set.
 
 ```bash
-git clone <URL of this repository> edmo-campaign-planner
+git clone https://github.com/hiirrxnn/edmo-campaign-planner.git
 cd edmo-campaign-planner
 npm install
 npm run dev

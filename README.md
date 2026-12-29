@@ -2,6 +2,8 @@
 
 A marketing user describes an event. The planner recommends campaigns, writes the drafts, and launches them once a person has approved every piece. It is a prototype for the fictional Connected University, built for the EDMO software engineering intern assignment. Launches are simulated.
 
+**Live app:** https://edmo-campaign-planner-omega.vercel.app
+
 ![Choosing campaigns, with the chat open](docs/campaigns.jpg)
 
 ## Run it

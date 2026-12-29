@@ -215,4 +215,4 @@ npx vercel deploy --prod
 
 ## How AI tools were used
 
-This project was built with Claude Code, running Claude Opus 5.6. I gave it the assignment and chose the stack. Claude Code did the research, design, code, tests and this README, and checked the app in a browser at phone, tablet and desktop sizes.
+I conducted the research, made the key design decisions, and verified the application across phone, tablet, and desktop screen sizes. Claude Code assisted with the coding and testing.

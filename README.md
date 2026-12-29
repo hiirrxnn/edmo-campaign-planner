@@ -2,7 +2,7 @@
 
 A marketing user describes an event. The planner recommends campaigns, writes the drafts, and launches them once a person has approved every piece. It is a prototype for the fictional Connected University, built for the EDMO software engineering intern assignment. Launches are simulated.
 
-**Live app:** https://edmo-campaign-planner-omega.vercel.app
+**Live app:** https://edmo-campaign-planner-omega.vercel.app. Gemini writes its drafts on the free tier, and the templates take over when that runs out.
 
 ![Choosing campaigns, with the chat open](docs/campaigns.jpg)
 
@@ -178,7 +178,7 @@ There are 271 tests, and they take about ten seconds. Gates, roles and the audit
 
 The wording rules were also tried on 100 sentences written after them. They caught 30 of 40 promises and wrongly blocked 1 of 60 honest sentences. The clearest misses were then fixed, and the tests list four kinds of wording that still get through.
 
-To test the tests, rules were broken on purpose, one at a time: nine across the app, and the wording rules in 49 ways. The suite failed every time. The LLM writer is tested with stand-ins for Gemini and Claude, not with a live key.
+To test the tests, rules were broken on purpose, one at a time: nine across the app, and the wording rules in 49 ways. The suite failed every time. The LLM writer is tested with stand-ins for Gemini and Claude. Gemini has also been run on the live site with a real key. Claude has not.
 
 GitHub Actions runs them on every push to `main` and every pull request, along with `npm run lint`, `npm run typecheck` and `npm run build`.
 

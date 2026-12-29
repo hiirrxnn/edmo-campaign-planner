@@ -12,10 +12,12 @@ const SYSTEM_PROMPT = `You write marketing copy for ${UNIVERSITY.name}, a US uni
 
 - Use only the facts you are given. Do not invent names, statistics, rankings, prices, deadlines or quotes.
 - Never promise or imply admission, a job, a salary, a scholarship or any other outcome.
-- Stay within each field's character limit, counting spaces.
+- Stay within each field's character limit, counting spaces. Never cut a word short to make it fit. Say less instead.
 - Write plainly and specifically to the audience. No hype and no exclamation marks.
+- Open with what the reader wants to know or will get from the event, not with "Join us" or "Join our".
+- The fields of one draft are shown together, so each must add something new.
 - In emails, use {{first_name}} and {{registration_link}} as placeholders.
-- Every form needs an "email" field and an "email_consent" field whose label says what the emails are about.`;
+- Every form needs an "email" field and an "email_consent" field. The consent label says what the emails are about, and consent is never required.`;
 
 /**
  * Sends one prompt to a model and returns the JSON text it answers with. Throws a
